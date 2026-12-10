@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>F45 Training · 7일 체험 패스</title>
+<meta name="description" content="45분, 확실하게 땀 빼는 팀 트레이닝. 첫 방문 7일 체험 패스를 신청하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ========== Design tokens ========== */
+:root {
+  /* color */
+  --navy: #0E1B3D;
+  --red: #E31837;
+  --white: #F8F9FA;
+  --charcoal: #111318;
+  --navy-70: rgba(14, 27, 61, .7);
+  --navy-12: rgba(14, 27, 61, .12);
+  --white-70: rgba(248, 249, 250, .7);
+  --white-14: rgba(248, 249, 250, .14);
+
+  /* type */
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: "Barlow Condensed", "Pretendard Variable", Pretendard, sans-serif;
+
+  /* space (8pt) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* radius */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 24px; --r-pill: 999px;
+
+  /* layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --nav-h: 68px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ========== Base ========== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-5);
+  border: 1px solid transparent; border-radius: var(--r-pill);
+  font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap;
+  transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+}
+.btn:active { transform: scale(.96); }
+.btn svg { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+.btn--red { background: var(--red); color: #fff; }
+.btn--ghost { border-color: var(--navy-12); color: var(--navy); background: transparent; }
+@media (hover: hover) {
+  .btn--red:hover { background: #c9122e; }
+  .btn--red:hover svg { transform: translateX(3px); }
+  .btn--ghost:hover { border-color: var(--navy); }
+}
+.btn--sm { min-height: 40px; padding: 0 var(--s-4); font-size: 14px; }
+
+/* ========== 1. Nav ========== */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav-h);
+  background: rgba(248, 249, 250, .88);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s var(--ease);
+}
+.nav.is-scrolled { border-bottom-color: var(--navy-12); }
+.nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+.logo { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+.logo__mark { width: 82px; height: 25px; color: var(--navy); }
+.nav__links { display: none; gap: var(--s-6); list-style: none; margin: 0; padding: 0; }
+.nav__links a { font-size: 17px; font-weight: 800; color: var(--navy); padding: var(--s-2) 0; transition: color .2s var(--ease); }
+@media (hover: hover) { .nav__links a:hover { color: var(--red); } }
+@media (min-width: 860px) { .nav__links { display: flex; white-space: nowrap; } }
+
+/* ========== 2. Hero ========== */
+.hero { padding-top: var(--nav-h); padding-bottom: var(--s-8); }
+.hero__media { position: relative; display: flex; align-items: center; min-height: min(calc(100svh - var(--nav-h)), 920px); overflow: hidden; background: var(--charcoal); color: #fff; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,18,.84) 0%, rgba(10,12,18,.6) 45%, rgba(10,12,18,.2) 100%); }
+.hero__copy { position: relative; z-index: 1; padding-block: var(--s-8); }
+@media (max-width: 959px) { .hero__media::after { background: rgba(10,12,18,.72); } }
+.hero__sub, .hero__note { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.hero__media .hero__sub, .hero__media .hero__note { color: rgba(255,255,255,.88); }
+.hero__media h1 em { color: #ff5068; }
+.hero__media .btn--ghost { color: #fff; border-color: rgba(255,255,255,.6); }
+@media (hover: hover) { .hero__media .btn--ghost:hover { border-color: transparent; } }
+.hero__toggle { position: absolute; z-index: 2; right: var(--s-5); bottom: var(--s-5); min-height: 40px; padding: 0 var(--s-4); border-radius: var(--r-pill); border: 1px solid rgba(255,255,255,.5); background: rgba(10,12,18,.55); color: #fff; font-size: 13px; font-weight: 700; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 6px 14px 6px 10px; border: 1px solid var(--navy-12); border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 600; color: var(--navy-70); background: #fff;
+}
+.badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+
+.hero h1 {
+  margin: var(--s-5) 0 var(--s-5);
+  font-size: clamp(44px, 9.2vw, 92px);
+  font-weight: 800; line-height: 1.04; letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero__sub { max-width: 30em; margin: 0 0 var(--s-6); font-size: clamp(16px, 2vw, 19px); color: var(--navy-70); text-wrap: pretty; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.hero__note { margin: var(--s-4) 0 0; font-size: 13px; color: var(--navy-70); }
+
+/* stats */
+.stats { margin: var(--s-8) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--navy-12); }
+.stats li { padding: var(--s-5) var(--s-4) 0 0; }
+.stats li + li { padding-left: var(--s-4); border-left: 1px solid var(--navy-12); }
+.stats b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 6vw, 56px); line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.stats li > span { display: block; margin-top: var(--s-2); font-size: clamp(12px, 1.6vw, 14px); color: var(--navy-70); line-height: 1.4; }
+@media (min-width: 960px) { .stats { margin-top: var(--s-9); } }
+
+/* ========== Entrance (staggered reveal, from the 21st hero pattern) ========== */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* placeholder for next sections */
+.next { padding: var(--s-9) 0; background: var(--charcoal); color: var(--white-70); text-align: center; font-size: 14px; }
+
+/* ========== Sections (shared) ========== */
+.sec { padding: var(--s-9) 0; }
+.sec--dark { background: var(--charcoal); color: var(--white); }
+.sec--navy { background: var(--navy); color: var(--white); }
+.sec__head { margin-bottom: var(--s-7); }
+.eyebrow { margin: 0 0 var(--s-3); font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--red); }
+.eyebrow--light { color: #ff6b81; }
+.sec h2 { margin: 0; font-size: clamp(32px, 6vw, 56px); line-height: 1.12; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+.sec h3 { margin: 0; letter-spacing: -.03em; }
+@media (max-width: 767px) { .sec { padding: var(--s-8) 0; } .sec__head { margin-bottom: var(--s-6); } }
+
+/* ========== 3. Why ========== */
+.why { display: grid; gap: var(--s-4); }
+@media (min-width: 960px) { .why { grid-template-columns: repeat(3, 1fr); gap: var(--s-5); } }
+.why__card { display: flex; flex-direction: column; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--navy-12); overflow: hidden; }
+.why__card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; outline: 1px solid rgba(0,0,0,.06); outline-offset: -1px; }
+.why__body, .why__card--navy { padding: var(--s-6); }
+.why__card--navy { background: var(--navy); color: var(--white); border-color: var(--navy); justify-content: flex-end; }
+.why__no { margin: 0 0 var(--s-3); font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--red); }
+.why__card--navy .why__no { color: #ff6b81; }
+.why__big { font-family: var(--font-display); font-weight: 800; font-size: clamp(120px, 20vw, 190px); line-height: .85; margin: auto 0 var(--s-6); }
+.why__big small { font-size: .2em; margin-left: .15em; color: var(--red); letter-spacing: .04em; }
+.why__card h3 { font-size: 22px; margin-bottom: var(--s-3); }
+.why__card p:last-child { margin: 0; font-size: 15px; color: var(--navy-70); }
+.why__card--navy p:last-child { color: var(--white-70); }
+
+/* ========== 4. Program tabs ========== */
+.prog { max-width: 880px; }
+.days__hint { margin: 0 0 var(--s-4); color: var(--white-70); font-size: 15px; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s-2); max-width: 720px; margin-bottom: var(--s-6); }
+.day { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 72px; justify-content: center; padding: var(--s-2) 0; border-radius: var(--r-md); border: 1px solid var(--white-14); background: none; color: var(--white-70); cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+.day b { font-size: 20px; }
+.day small { font-size: 11px; white-space: nowrap; }
+.day.same { border-color: var(--red); color: #fff; }
+.day[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+@media (hover: hover) { .day:hover { border-color: var(--white-70); } }
+@media (max-width: 480px) { .days { gap: 4px; } .day small { font-size: 9px; } }
+.panel { display: grid; gap: var(--s-6); padding: var(--s-6); border-radius: var(--r-lg); border: 1px solid var(--white-14); animation: panelIn .45s var(--ease); }
+.panel[hidden] { display: none; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } }
+@media (min-width: 768px) { .panel { grid-template-columns: 1.2fr 1fr; gap: var(--s-7); padding: var(--s-7); } }
+.panel__days { margin: 0 0 var(--s-3); font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: .08em; color: #ff6b81; }
+.panel h3 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.25; margin-bottom: var(--s-4); }
+.panel p:last-child { margin: 0; color: var(--white-70); font-size: 15px; }
+.spec { margin: 0; display: grid; gap: var(--s-4); align-content: start; }
+.spec > div { padding-bottom: var(--s-4); border-bottom: 1px solid var(--white-14); }
+.spec > div:last-child { border: 0; }
+.spec dt { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--white-70); margin-bottom: 4px; }
+.spec dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.meter { display: inline-flex; gap: 3px; }
+.meter::before { content: ""; width: 70px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--red) calc(var(--n) * 20%), var(--white-14) 0); }
+
+/* ========== 5. Reviews + FAQ ========== */
+.sec--tint { background: #f1f2f5; }
+.slider { position: relative; }
+.slider__track { display: flex; gap: var(--s-6); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slider__track::-webkit-scrollbar { display: none; }
+.quote { flex: 0 0 calc((100% - var(--s-6) * 2) / 3); scroll-snap-align: start; margin: 0; padding: var(--s-7) var(--s-6) var(--s-6); background: #fff; border: 4px solid var(--navy-12); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-5); min-height: 460px; }
+.stars { color: var(--red); font-size: 24px; letter-spacing: .2em; }
+.quote blockquote { margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+.quote figcaption { display: flex; flex-direction: column; font-size: 14px; color: var(--navy-70); }
+.quote figcaption b { color: var(--navy); font-size: 15px; }
+.mark { margin-top: auto; height: 56px; overflow: hidden; flex: none; font-family: Georgia, serif; font-size: 144px; line-height: 1; color: var(--red); }
+.slider__arrow { position: absolute; top: 50%; z-index: 2; width: 56px; height: 56px; margin-top: -28px; border: 0; border-radius: 50%; background: var(--navy); color: #fff; font-size: 34px; line-height: 1; padding-bottom: 6px; }
+.slider__arrow--prev { left: -16px; } .slider__arrow--next { right: -16px; }
+@media (max-width: 999px) { .quote { flex-basis: calc((100% - var(--s-6)) / 2); } }
+@media (max-width: 699px) { .quote { flex-basis: 100%; } .slider__arrow--prev { left: -8px; } .slider__arrow--next { right: -8px; } .slider__arrow { top: auto; bottom: 32px; width: 44px; height: 44px; margin: 0; font-size: 28px; } .slider__arrow--prev { left: 16px; } .slider__arrow--next { right: 16px; } }
+.faq { margin-top: var(--s-9); max-width: 820px; }
+.faq__title { font-size: clamp(24px, 4vw, 32px); font-weight: 800; margin-bottom: var(--s-5); }
+.qa { border-top: 1px solid var(--navy-12); }
+.qa:last-child { border-bottom: 1px solid var(--navy-12); }
+.qa__q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); text-align: left; padding: var(--s-5) 0; border: 0; background: none; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.qa__q i { position: relative; flex: none; width: 20px; height: 20px; }
+.qa__q i::before, .qa__q i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--navy); transition: transform .3s var(--ease); }
+.qa__q i::after { transform: rotate(90deg); }
+.qa__q[aria-expanded="true"] i::after { transform: rotate(0); }
+.qa__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+.qa__a > div { overflow: hidden; }
+.qa__a p { margin: 0 0 var(--s-5); max-width: 40em; color: var(--navy-70); font-size: 15px; }
+.qa__q[aria-expanded="true"] + .qa__a { grid-template-rows: 1fr; }
+
+/* ========== 6. Pass + Form ========== */
+.pass { display: grid; gap: var(--s-7); align-items: start; }
+@media (min-width: 960px) { .pass { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
+.pass__lead { margin: var(--s-4) 0 var(--s-6); color: var(--white-70); max-width: 28em; }
+.pass__price { display: flex; align-items: baseline; gap: var(--s-2); margin-bottom: var(--s-5); }
+.pass__price b { font-family: var(--font-display); font-size: clamp(64px, 11vw, 96px); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.pass__price span { color: var(--white-70); font-weight: 600; }
+.pass__list { margin: 0 0 var(--s-5); padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+.pass__list li { position: relative; padding-left: 30px; font-weight: 600; }
+.pass__list li::before { content: ""; position: absolute; left: 0; top: .35em; width: 18px; height: 18px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.5l2.7 2.7L13 6.5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.pass__fine { margin: 0; font-size: 12px; color: var(--white-70); }
+.apply { background: var(--white); color: var(--navy); border-radius: var(--r-lg); padding: var(--s-6); }
+@media (min-width: 768px) { .apply { padding: var(--s-7); } }
+.apply h3 { font-size: 26px; font-weight: 800; }
+.apply__sub { margin: var(--s-2) 0 var(--s-6); color: var(--navy-70); font-size: 15px; }
+.field { margin: 0 0 var(--s-5); padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { display: block; padding: 0; margin-bottom: var(--s-2); font-size: 14px; font-weight: 700; }
+.field input[type="text"], .field input[type="tel"] { width: 100%; min-height: 52px; padding: 0 var(--s-4); border: 1px solid var(--navy-12); border-radius: var(--r-md); background: #fff; font: inherit; font-size: 16px; color: var(--navy); transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.field input::placeholder { color: rgba(14,27,61,.35); }
+.field input:focus { outline: 0; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(14,27,61,.1); }
+.field.is-bad input { border-color: var(--red); }
+.field__err { display: none; margin: 6px 0 0; font-size: 13px; color: var(--red); font-weight: 600; }
+.field.is-bad .field__err { display: block; }
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-2); }
+@media (min-width: 480px) { .chips { grid-template-columns: repeat(4, 1fr); } }
+.chips label { margin: 0; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; border: 1px solid var(--navy-12); border-radius: var(--r-md); font-size: 15px; font-weight: 700; background: #fff; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
+.chips small { font-size: 11px; font-weight: 600; opacity: .6; }
+.chips label:active span { transform: scale(.96); }
+.chips input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chips input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (hover: hover) { .chips span:hover { border-color: var(--navy); } }
+@media (min-width: 480px) { .chips.chips--plan { grid-template-columns: repeat(2, 1fr); } .chips--plan span { font-size: 14px; white-space: nowrap; } }
+.btn--block { width: 100%; min-height: 56px; font-size: 16px; }
+.btn[disabled] { opacity: .6; pointer-events: none; }
+.apply__note { margin: var(--s-4) 0 0; font-size: 12px; color: var(--navy-70); text-align: center; }
+.done { text-align: center; padding: var(--s-6) 0; animation: panelIn .45s var(--ease); }
+.done[hidden] { display: none; }
+.done svg { width: 56px; height: 56px; margin: 0 auto var(--s-5); color: var(--red); }
+.done p { margin: var(--s-3) 0 0; color: var(--navy-70); }
+.done:focus { outline: 0; }
+
+/* ========== Footer ========== */
+
+/* ========== 와이드(1600px+) : 내용폭 1560px ========== */
+.why__card img { height: auto; flex: none; }
+.coaches, .plans, .sched { display: grid; gap: var(--s-5); }
+.coaches { grid-template-columns: repeat(4, 1fr); }
+.plans { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+.plan { padding: var(--s-7); border-radius: var(--r-lg); border: 1px solid var(--navy-12); background: #fff; display: flex; flex-direction: column; gap: var(--s-5); }
+.plan .tag { align-self: flex-start; padding: 4px 12px; border-radius: var(--r-pill); background: var(--red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.plan h3 { font-size: 26px; }
+.plan .price { font-family: var(--font-display); font-weight: 800; font-size: 76px; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan .price small { font-family: var(--font-body); font-size: 15px; font-weight: 600; margin-left: 6px; opacity: .7; }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); font-weight: 600; }
+.plan li::before { content: "✓"; color: var(--red); font-weight: 800; margin-right: 10px; }
+.plan .btn { margin-top: auto; }
+.sched { grid-template-columns: 1fr; gap: 0; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--navy-12); background: #fff; }
+.sched .row { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 1fr; align-items: center; padding: var(--s-5) var(--s-6); border-top: 1px solid var(--navy-12); font-weight: 600; }
+.sched .row:first-child { border-top: 0; background: var(--navy); color: var(--white); font-size: 13px; letter-spacing: .1em; }
+.sched .row b { font-size: 18px; }
+.sched .c { color: var(--red); } .sched .r { color: var(--navy); } .sched .h { color: #8a5a00; }
+.sched .row span small { display: block; font-weight: 500; color: var(--navy-70); font-size: 13px; }
+.faq--wide { max-width: none; display: grid; grid-template-columns: 1fr 2fr; gap: var(--s-8); }
+.faq--wide .faq__title { font-size: 40px; line-height: 1.2; }
+@media (max-width: 959px) {
+  .coaches, .plans { grid-template-columns: 1fr 1fr; }
+  .sched .row { grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+  .faq--wide { grid-template-columns: 1fr; gap: var(--s-5); }
+}
+@media (max-width: 599px) { .coaches, .plans { grid-template-columns: 1fr; } }
+.plan { position: relative; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.plan--hot { border: 2px solid var(--red); }
+.plan__title { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-3); }
+.plan__title .tag { align-self: center; }
+.plan:hover, .plan:focus-within { background: var(--navy); color: #fff; border-color: var(--navy); }
+.plan:hover li::before, .plan:focus-within li::before { color: #ff6b81; }
+.plan:hover .btn, .plan:focus-within .btn { background: var(--red); border-color: var(--red); color: #fff; }
+.foot { background: var(--charcoal); color: var(--white-70); padding: var(--s-9) 0 var(--s-8); }
+.foot__in { display: grid; gap: var(--s-5); }
+.foot__top { display: flex; align-items: center; gap: var(--s-4); color: var(--white); font-size: 18px; }
+.foot__logo { width: 82px; height: 25px; }
+.foot__info { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-style: normal; font-size: 15px; }
+.foot__links { display: flex; gap: var(--s-5); font-size: 14px; font-weight: 700; color: var(--white); padding-top: var(--s-5); border-top: 1px solid var(--white-14); }
+.foot small { font-size: 12px; line-height: 1.6; }
+/* 중간 폭(태블릿·작은 노트북)에서 가로 넘침 방지 */
+@media (max-width: 1199px) { .plan { padding: var(--s-5); } .plan .price { font-size: clamp(44px, 5vw, 76px); } .plan .price small { display: block; margin: 4px 0 0; } }
+@media (max-width: 799px) { .plans { grid-template-columns: 1fr; } }
+@media (min-width: 1600px) {
+  :root { --container: 1640px; --gutter: 40px; --nav-h: 80px; }
+  body { font-size: 18px; }
+  .sec { padding: 176px 0; }
+  .sec__head { margin-bottom: 80px; }
+  .sec h2 { font-size: 80px; }
+  .hero { padding-bottom: 120px; }
+  .hero h1 { font-size: 136px; }
+  .hero__sub { font-size: 22px; }
+  .stats { margin-top: 96px; }
+  .stats b { font-size: 88px; } .stats li > span { font-size: 17px; }
+  .why { gap: 32px; } .why__card h3 { font-size: 28px; } .why__card p:last-child { font-size: 17px; } .why__body, .why__card--navy { padding: 48px; }
+  .prog { max-width: none; }
+  .panel { padding: 80px; gap: 120px; } .panel h3 { font-size: 48px; } .panel p:last-child { font-size: 18px; }
+  .quote { padding: 64px 48px 48px; min-height: 540px; } .quote blockquote { font-size: 20px; }
+  .pass { gap: 160px; } .apply { padding: 64px; }
+}
+/* 섹션 삭제 후에도 1920에서 세로 1만px 이상 */
+@media (min-width: 1600px) {
+  .sec { padding: 216px 0; }
+  .sec__head { margin-bottom: 104px; }
+  .quote { min-height: 460px; }
+  .why__card img { aspect-ratio: 1; }
+}
+/* ========== 코치 · 프로그램(밝은 배경) · 후기 배치 ========== */
+.coach { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--navy-12); }
+.coach__ph { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.coach .role { margin: var(--s-5) var(--s-5) 0; color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+.coach h3 { margin: var(--s-2) var(--s-5) 0; font-size: 24px; }
+.coach p:not(.role) { margin: var(--s-3) var(--s-5) var(--s-5); color: var(--navy-70); font-size: 15px; }
+.coach ul { margin: auto var(--s-5) var(--s-5); padding: var(--s-4) 0 0; list-style: none; border-top: 1px solid var(--navy-12); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.coach li { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: var(--r-pill); border: 1px solid var(--navy-12); color: var(--navy-70); }
+#program .day { color: var(--navy-70); border-color: var(--navy-12); background: #fff; }
+#program .day.same { background: var(--red); border-color: var(--red); color: #fff; }
+#program .day[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+#program .panel { background: #fff; border-color: var(--navy-12); }
+#program .panel__days { color: var(--red); }
+#program .panel p:last-child, #program .spec dt { color: var(--navy-70); }
+#program .spec > div { border-color: var(--navy-12); }
+#program .spec > div:last-child { border: 0; }
+#program .meter::before { background: linear-gradient(90deg, var(--red) calc(var(--n) * 20%), var(--navy-12) 0); }
+.slider { padding: 0 80px; }
+.slider__arrow--prev { left: 0; } .slider__arrow--next { right: 0; }
+.quote blockquote { margin-bottom: auto; }
+.mark { margin-top: 0; }
+@media (max-width: 699px) {
+  .slider { padding: 0 0 64px; }
+  .slider__arrow { top: auto; bottom: 0; }
+  .slider__arrow--prev { left: calc(50% - 56px); } .slider__arrow--next { right: calc(50% - 56px); }
+}
+.stats b { font-variant-numeric: tabular-nums; }
+#program .day:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.pass__lead { margin: 0 0 var(--s-3); word-break: keep-all; text-wrap: balance; }
+.pass__info h2 { margin-bottom: var(--s-6); }
+@media (min-width: 960px) { .pass { align-items: center; } }
+@media (min-width: 1600px) { #pass { padding: 128px 0; } }
+/* 프로그램: 컨테이너 폭 채우기 + 클릭 안내 */
+.prog, .days { max-width: none; }
+#program .days__hint { margin: 0 0 var(--s-3); color: var(--navy-70); font-size: 14px; }
+/* 요금: 다른 카드에 올리기 전까지 가운데 카드가 선택 색 */
+.plans:not(:has(.plan:hover, .plan:focus-within)) .plan--hot { background: var(--navy); color: #fff; border-color: var(--navy); }
+.plans:not(:has(.plan:hover, .plan:focus-within)) .plan--hot li::before { color: #ff6b81; }
+.plans:not(:has(.plan:hover, .plan:focus-within)) .plan--hot .btn { background: var(--red); border-color: var(--red); color: #fff; }
+/* 체험 패스: 한 가지 글꼴, 단계가 보이는 크기 */
+.pass__info .pass__lead { font-size: 18px; margin-bottom: var(--s-3); }
+.pass__info h2 { margin-bottom: var(--s-5); }
+.pass__price { padding-top: var(--s-5); border-top: 1px solid var(--white-14); gap: var(--s-3); }
+.pass__price b { font-family: var(--font-body); font-size: clamp(40px, 4vw, 56px); letter-spacing: -.03em; }
+.pass__price span { font-size: 18px; }
+.pass__list li { font-size: 18px; }
+.pass__fine { font-size: 14px; }
+.pass__info { max-width: 520px; }
+@media (min-width: 1200px) and (max-width: 1599px) { .plan { padding: var(--s-6); } .plan .price { font-size: 56px; white-space: nowrap; } }
+@media (min-width: 480px) { .chips:has(input[name="slot"]) { grid-template-columns: repeat(3, 1fr); } }
+/* 좁은 화면 시간표: 시간 아래 2×2, 칸마다 요일 표시 */
+@media (max-width: 959px) {
+  .sched .row:first-child { display: none; }
+  .sched .row { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s-3); }
+  .sched .row b { grid-column: 1 / -1; }
+  .sched .row > span::before { display: block; font-size: 12px; font-weight: 700; color: var(--navy-70); }
+  .sched .row > span:nth-child(2)::before { content: "월 · 수 · 금"; }
+  .sched .row > span:nth-child(3)::before { content: "화 · 목"; }
+  .sched .row > span:nth-child(4)::before { content: "토"; }
+  .sched .row > span:nth-child(5)::before { content: "일"; }
+}
+/* 상단바 지점명 */
+.logo__branch { font-size: 16px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+/* 상단 숫자: 가운데 정렬, 위아래 같은 여백, 위아래 라인 */
+.stats { text-align: center; border-bottom: 1px solid var(--navy-12); }
+.stats li, .stats li + li { padding: var(--s-6) var(--s-3); }
+.hero { padding-bottom: 0; }
+#how { padding-top: 96px; }
+@media (min-width: 1600px) { .stats { margin-top: 140px; } .hero { padding-bottom: 0; } #how { padding-top: 140px; } }
+/* 신청 카드와 왼쪽 글의 위아래 끝 맞춤 */
+.apply h3 { margin-bottom: var(--s-5); }
+@media (min-width: 960px) {
+  .pass { align-items: stretch; }
+  .pass__info { display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-7) 0; }
+  .pass__info > * { margin-bottom: 0; }
+  .pass__head h2, .pass__head p { margin: 0; }
+  .pass__head { display: grid; gap: var(--s-3); }
+}
+@media (min-width: 1600px) { .apply { padding: 48px 56px; } .pass__info { padding: 48px 0; } }
+/* ========== 인디고 버튼 · 띠 광고 · 가운데 제목 · 굿즈 팝업 ========== */
+:root { --indigo: #211551; }
+.nav .btn--sm, .hero__media .btn--ghost, .plan .btn--ghost { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+@media (hover: hover) { .nav .btn--sm:hover, .hero__media .btn--ghost:hover, .plan .btn--ghost:hover { background: #33237a; border-color: #33237a; } .hero__media .btn--ghost:hover { border-color: transparent; } }
+.hero__media .btn--ghost { border-color: transparent; }
+.ticker { overflow: hidden; background: var(--indigo); border-bottom: 16px solid var(--red); color: #fff; padding: 18px 0; }
+.ticker__track { display: flex; width: max-content; animation: ticker 40s linear infinite; }
+.ticker__track > div { display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.1; }
+.ticker i { font-style: normal; font-size: .55em; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } }
+.sec__head { text-align: center; }
+.sec h2, .faq--wide .faq__title { font-size: clamp(28px, 4vw, 44px); }
+.faq--wide { grid-template-columns: 1fr; gap: var(--s-6); max-width: 960px; margin-inline: auto; }
+.faq--wide .faq__title { text-align: center; margin: 0; }
+.pass__head h2, .pass__head p { margin: 0; }
+.pass__info .pass__price { padding-top: 0; border-top: 0; }
+@media (min-width: 1600px) { .sec h2, .faq--wide .faq__title { font-size: 56px; } .panel h3 { font-size: 40px; } }
+.quote { border-radius: 10px; }
+/* 일시정지 아이콘 */
+.hero__toggle { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; }
+.hero__toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.hero__toggle .i-play, .hero__toggle.is-paused .i-pause { display: none; }
+.hero__toggle.is-paused .i-play { display: inline; }
+/* 요일 안내 */
+#program .days__hint { margin: var(--s-3) 0 0; }
+/* 모바일 메뉴 */
+.nav__burger { display: none; }
+@media (max-width: 859px) {
+  .nav__burger { display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .nav__burger span { display: block; width: 22px; height: 2px; background: var(--navy); transition: transform .2s var(--ease), opacity .2s var(--ease); }
+  .nav.is-open { background: #fff; }
+  .nav.is-open .nav__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.is-open .nav__burger span:nth-child(2) { opacity: 0; }
+  .nav.is-open .nav__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav.is-open .nav__links { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: var(--s-2) var(--gutter) var(--s-4); background: #fff; border-bottom: 1px solid var(--navy-12); box-shadow: 0 16px 32px rgba(0,0,0,.12); }
+  .nav.is-open .nav__links a { display: block; padding: 14px 0; }
+}
+/* 모바일: 체험 패스 간격, 시간대 3칸 */
+@media (max-width: 959px) { .pass__info h2 { margin-top: var(--s-3); } .pass__info .pass__price { margin: var(--s-6) 0 var(--s-5); } }
+.chips:has(input[name="slot"]) { grid-template-columns: repeat(3, 1fr); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="f45" viewBox="0 0 163 50"><path d="M30.1489 19.7541H0V25.4183H30.1489V19.7541Z" fill="currentColor"/><path d="M162.086 19.7541H131.937V25.4183H162.086V19.7541Z" fill="currentColor"/><path d="M0 27.9809V31.0937L30.1489 31.2798V27.9809H0Z" fill="#D6001C"/><path d="M131.937 27.9809V31.0937L162.086 31.2798V27.9809H131.937Z" fill="#D6001C"/><path fill-rule="evenodd" d="M81.0365 21.5531H70.7641L81.1255 14.8088L81.0365 21.5531ZM124.661 28.7412C124.474 24.6612 122.2 21.4624 117.855 21.4608H101.649V16.0781H124.682V7.85773H93.1332V21.5531H89.505L89.5193 7.85932H79.0673L56.9368 21.5531H45.7848V16.0781H58.9553L72.4454 7.85773H37.4324V42.1614H45.7832V29.7655H57.4299V29.7735H81.1255V42.1423H89.5941V29.7735H116.314V33.3222H93.208V42.1407H117.855C122.317 42.1407 124.672 38.7335 124.672 34.547L124.661 28.7396V28.7412ZM29.5731 0V49.9873H53.6441V37.6296H73.2678V50H117.856C126.36 50 132.532 43.4991 132.532 34.5406L132.541 0H29.5731ZM128.231 4.30903V19.6284H123.678C126.344 21.4481 128.024 24.6071 128.207 28.5773L128.21 28.6553L128.221 34.5406C128.221 41.1099 123.957 45.691 117.855 45.691H77.5752V33.3206H54.0545V33.3158H49.3351V45.7117H33.8805V4.30903H128.232H128.231Z" fill="currentColor"/></symbol></svg>
+
+<!-- 1. 상단 고정 네비게이션 -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="logo" aria-label="F45 Training 정자점 홈">
+      <svg class="logo__mark" aria-hidden="true"><use href="#f45"/></svg>
+      <span class="logo__branch">정자점</span>
+    </a>
+    <button class="nav__burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul class="nav__links" id="menu">
+      <li><a href="#how">Why F45</a></li>
+      <li><a href="#program">프로그램</a></li>
+      <li><a href="#schedule">시간표</a></li>
+      <li><a href="#price">요금</a></li>
+      <li><a href="#voices">후기</a></li>
+      <li><a href="#pass">체험 패스</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 2. Hero -->
+  <section class="hero">
+    <div class="hero__media">
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
+        <source src="img/hero.mp4" type="video/mp4">
+      </video>
+      <div class="container hero__copy">
+        <div>
+          <span class="badge reveal" style="--d:0ms"><i class="badge__dot"></i>첫 방문 7일 체험 패스 모집 중</span>
+          <h1 class="reveal" style="--d:100ms">45분이면<br>오늘 운동은<br><em>끝납니다.</em></h1>
+          <p class="hero__sub reveal" style="--d:200ms">루틴 고민은 코치와 스크린에 맡기세요. 당신은 45분 동안 움직이기만 하면 됩니다. 팀과 함께하는 HIIT 기반 기능성 트레이닝.</p>
+          <div class="hero__cta reveal" style="--d:300ms">
+            <a href="#apply" class="btn btn--red" data-plan="7일 체험">7일 체험 패스 신청하기
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </a>
+            <a href="#apply" class="btn btn--ghost" data-plan="무료 1회">첫 1회 무료 체험 예약</a>
+          </div>
+        </div>
+      </div>
+      <button class="hero__toggle" type="button" aria-label="영상 일시정지"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/><path class="i-play" d="M6 4l10 6-10 6z"/></svg></button>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker__track"><div><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i></div><div><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i><span>LIFE CHANGING</span><i>★</i><span>TEAM TRAINING</span><i>★</i></div></div></div>
+    <div class="container">
+      <ul class="stats reveal" style="--d:100ms">
+        <li><b><span data-count="45">45</span>분</b><span>한 세션</span></li>
+        <li><b><span data-count="55">55</span>+</b><span>개국</span></li>
+        <li><b><span data-count="1500">1,500</span>+</b><span>스튜디오</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. 왜 F45인가 -->
+  <section class="sec" id="how">
+    <div class="container">
+      <div class="sec__head reveal">
+        <h2>헬스장과 다른 세 가지</h2>
+      </div>
+      <div class="why">
+        <article class="why__card why__card--navy reveal" style="--d:0ms">
+          <p class="why__no">01</p>
+          <div class="why__big" aria-hidden="true">45<small>MIN</small></div>
+          <h3>45분 고효율 설계</h3>
+          <p>월·수·금은 유산소, 화·목·일은 근력, 토요일은 하이브리드. 요일마다 정해진 루틴이라 오늘 뭘 할지 고민할 필요가 없습니다.</p>
+        </article>
+        <article class="why__card reveal" style="--d:100ms">
+          <img src="img/why-coach.jpg" alt="여자 코치가 여성 회원의 스쿼트 자세를 교정하는 모습" loading="lazy" width="1448" height="1086">
+          <div class="why__body">
+            <p class="why__no">02</p>
+            <h3>코칭 + 스크린 가이드</h3>
+            <p>화면이 동작과 시간을 안내하고, 코치가 옆에서 자세를 잡아줍니다. 처음 오신 분도 헤매지 않습니다.</p>
+          </div>
+        </article>
+        <article class="why__card reveal" style="--d:200ms">
+          <img src="img/team.jpg" alt="클래스를 마치고 하이파이브하는 멤버들" loading="lazy" width="1448" height="1086">
+          <div class="why__body">
+            <p class="why__no">03</p>
+            <h3>팀 트레이닝 에너지</h3>
+            <p>혼자라면 멈췄을 마지막 라운드를 옆 사람 덕분에 끝냅니다. 혼자보다 한 번 더 밀어주는 분위기입니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 코치 -->
+  <section class="sec sec--tint" id="coaches">
+    <div class="container">
+      <div class="sec__head reveal">
+        <h2>F45 정자점 코치</h2>
+      </div>
+      <!-- NOTE: 코치 이름·경력은 샘플입니다. 실제 코치 정보로 교체하세요. -->
+      <div class="coaches">
+        <article class="coach reveal"><img class="coach__ph" src="img/coach-jung3.jpg" alt="F45 유니폼을 입고 지도 중인 정 코치" width="800" height="1000" loading="lazy"><p class="role">HEAD COACH</p><h3>정 코치</h3><p>재활 트레이닝 8년. 무릎·허리가 불안한 분의 동작을 먼저 점검합니다.</p><ul><li>NSCA-CPT</li><li>재활운동</li></ul></article>
+        <article class="coach reveal" style="--d:80ms"><img class="coach__ph" src="img/coach-min3.jpg" alt="F45 유니폼을 입고 지도 중인 민 코치" width="800" height="1000" loading="lazy"><p class="role">STRENGTH</p><h3>민 코치</h3><p>역도 선수 출신. 데드리프트와 스쿼트의 기본기를 차근차근 잡아 줍니다.</p><ul><li>역도 경력 10년</li><li>근력</li></ul></article>
+        <article class="coach reveal" style="--d:160ms"><img class="coach__ph" src="img/coach-seo2.jpg" alt="F45 유니폼을 입고 지도 중인 서 코치" width="800" height="1000" loading="lazy"><p class="role">CARDIO</p><h3>서 코치</h3><p>러닝·로잉 지도 6년. 호흡과 페이스 조절을 알려 줘서 첫 주에도 끝까지 갑니다.</p><ul><li>유산소</li><li>초보 전담</li></ul></article>
+        <article class="coach reveal" style="--d:240ms"><img class="coach__ph" src="img/coach-han2.jpg" alt="F45 유니폼을 입고 지도 중인 한 코치" width="800" height="1000" loading="lazy"><p class="role">HYBRID</p><h3>한 코치</h3><p>토요 하이브리드 클래스 담당. 분위기를 띄우는 건 이분 몫입니다.</p><ul><li>그룹 트레이닝</li><li>주말반</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 주간 프로그램 -->
+  <section class="sec" id="program">
+    <div class="container">
+      <div class="sec__head reveal">
+        <h2>요일별 프로그램</h2>
+        <p class="days__hint">* 요일을 눌러 확인하세요.</p>
+      </div>
+      <div class="prog reveal">
+        <div class="days" role="tablist" aria-label="요일별 프로그램">
+          <button class="day" type="button" role="tab" id="d-0" data-d="cardio" aria-controls="p-cardio" aria-selected="true"><b>월</b><small>유산소</small></button>
+          <button class="day" type="button" role="tab" id="d-1" data-d="resist" aria-controls="p-resist" aria-selected="false" tabindex="-1"><b>화</b><small>근력</small></button>
+          <button class="day" type="button" role="tab" id="d-2" data-d="cardio" aria-controls="p-cardio" aria-selected="false" tabindex="-1"><b>수</b><small>유산소</small></button>
+          <button class="day" type="button" role="tab" id="d-3" data-d="resist" aria-controls="p-resist" aria-selected="false" tabindex="-1"><b>목</b><small>근력</small></button>
+          <button class="day" type="button" role="tab" id="d-4" data-d="cardio" aria-controls="p-cardio" aria-selected="false" tabindex="-1"><b>금</b><small>유산소</small></button>
+          <button class="day" type="button" role="tab" id="d-5" data-d="hybrid" aria-controls="p-hybrid" aria-selected="false" tabindex="-1"><b>토</b><small>하이브리드</small></button>
+          <button class="day" type="button" role="tab" id="d-6" data-d="resist" aria-controls="p-resist" aria-selected="false" tabindex="-1"><b>일</b><small>근력</small></button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-cardio" aria-labelledby="d-0">
+          <div>
+            <p class="panel__days">월 · 수 · 금</p>
+            <h3>숨이 차오르는 45분,<br>머리는 비워지는 시간.</h3>
+            <p>고강도 인터벌로 심박수를 끌어올리는 날. 로잉, 러닝, 점프 동작이 짧고 빠르게 이어집니다. 퇴근 후 스트레스를 털어내기 좋습니다.</p>
+          </div>
+          <dl class="spec">
+            <div><dt>강도</dt><dd><i class="meter" style="--n:5"></i>매우 높음</dd></div>
+            <div><dt>구성</dt><dd>인터벌 스테이션 + 서킷</dd></div>
+            <div><dt>대표 동작</dt><dd>로잉 · 버피 · 박스 점프</dd></div>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="p-resist" aria-labelledby="d-1" hidden>
+          <div>
+            <p class="panel__days">화 · 목 · 일</p>
+            <h3>근육에 확실히 남는<br>45분.</h3>
+            <p>덤벨, 케틀벨, 바벨로 부위별 근력을 채우는 날. 동작마다 코치가 자세를 잡아주니 무게가 처음이어도 괜찮습니다.</p>
+          </div>
+          <dl class="spec">
+            <div><dt>강도</dt><dd><i class="meter" style="--n:4"></i>높음</dd></div>
+            <div><dt>구성</dt><dd>상·하체 스테이션 순환</dd></div>
+            <div><dt>대표 동작</dt><dd>스쿼트 · 데드리프트 · 프레스</dd></div>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="p-hybrid" aria-labelledby="d-5" hidden>
+          <div>
+            <p class="panel__days">토</p>
+            <h3>유산소와 근력,<br>한 번에.</h3>
+            <p>주말 아침, 두 가지를 섞어 한 주를 마무리합니다. 가장 다양한 동작이 나오는 날이라 팀 분위기가 제일 좋습니다.</p>
+          </div>
+          <dl class="spec">
+            <div><dt>강도</dt><dd><i class="meter" style="--n:5"></i>매우 높음</dd></div>
+            <div><dt>구성</dt><dd>유산소 + 근력 혼합 서킷</dd></div>
+            <div><dt>대표 동작</dt><dd>케틀벨 스윙 · 런지 · 슬램볼</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 시간표 -->
+  <section class="sec sec--tint" id="schedule">
+    <div class="container">
+      <div class="sec__head reveal">
+        <h2>수업 시간표</h2>
+      </div>
+      <!-- NOTE: 시간표는 샘플입니다. 지점별 실제 시간표로 교체하세요. -->
+      <div class="sched reveal" style="color:var(--navy)">
+        <div class="row"><span>TIME</span><span>월 · 수 · 금</span><span>화 · 목</span><span>토</span><span>일</span></div>
+        <div class="row"><b>07:00</b><span class="c">Cardio<small>출근 전 파워</small></span><span class="r">Resistance<small>상·하체</small></span><span>—</span><span>—</span></div>
+        <div class="row"><b>08:00</b><span class="c">Cardio<small>모닝 45</small></span><span class="r">Resistance<small>상체</small></span><span class="h">Hybrid<small>주말 오픈</small></span><span class="r">Resistance<small>전신</small></span></div>
+        <div class="row"><b>18:30</b><span class="c">Cardio<small>퇴근 후 버닝</small></span><span class="r">Resistance<small>하체</small></span><span>—</span><span>—</span></div>
+        <div class="row"><b>19:30</b><span class="c">Cardio<small>팀 인터벌</small></span><span class="r">Resistance<small>코어</small></span><span>—</span><span>—</span></div>
+        <div class="row"><b>20:30</b><span class="c">Cardio<small>나이트 인터벌</small></span><span class="r">Resistance<small>전신</small></span><span>—</span><span>—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="price">
+    <div class="container">
+      <div class="sec__head reveal">
+        <h2>멤버십 요금</h2>
+      </div>
+      <!-- NOTE: 요금은 샘플입니다. 실제 요금으로 교체하세요. -->
+      <div class="plans">
+        <article class="plan reveal"><h3>주 2회</h3><div class="price">149,000<small>원 / 월</small></div><ul><li>월 8회 클래스</li><li>앱 예약·변경</li><li>InBody 월 1회</li></ul><a href="#apply" class="btn btn--ghost" data-plan="7일 체험">체험 신청</a></article>
+        <article class="plan plan--hot reveal" style="--d:100ms"><div class="plan__title"><h3>주 3회</h3><span class="tag">가장 많이 선택</span></div><div class="price">199,000<small>원 / 월</small></div><ul><li>월 12회 클래스</li><li>앱 예약·변경</li><li>InBody 월 2회</li><li>친구 초대 1회 무료</li></ul><a href="#apply" class="btn btn--ghost" data-plan="7일 체험">체험 신청</a></article>
+        <article class="plan reveal" style="--d:200ms"><h3>무제한</h3><div class="price">279,000<small>원 / 월</small></div><ul><li>모든 클래스 자유 참여</li><li>앱 예약·변경</li><li>InBody 매주</li><li>코치 1:1 목표 상담</li></ul><a href="#apply" class="btn btn--ghost" data-plan="7일 체험">체험 신청</a></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 후기 & FAQ -->
+  <section class="sec sec--tint" id="voices">
+    <div class="container">
+      <div class="sec__head reveal">
+        <h2>회원 후기</h2>
+      </div>
+      <!-- NOTE: 아래 후기는 샘플 문구입니다. 게시 전에 실제 멤버 후기로 교체하세요. -->
+      <div class="slider reveal" aria-roledescription="carousel" aria-label="멤버 후기">
+        <button class="slider__arrow slider__arrow--prev" type="button" aria-label="이전 후기">‹</button>
+        <div class="slider__track" tabindex="0">
+          <figure class="quote"><div class="stars" role="img" aria-label="별점 5점">★★★★★</div>
+          <blockquote>운동 루틴을 짜는 것부터가 일이었는데, 여기선 그냥 가서 시키는 대로 움직이면 끝나요. 퇴근 후에 고민이 없어져서 꾸준히 나가게 됐어요.</blockquote>
+          <figcaption><b>김OO</b><span>32세 · 마케터 · 3개월차</span></figcaption>
+          <span class="mark" aria-hidden="true">“</span></figure>
+          <figure class="quote"><div class="stars" role="img" aria-label="별점 5점">★★★★★</div>
+          <blockquote>체력이 바닥이라 첫 주엔 걱정했는데, 코치님이 제 속도에 맞게 동작을 줄여줬어요. 못 따라가도 눈치 보이지 않는 분위기예요.</blockquote>
+          <figcaption><b>이OO</b><span>38세 · 개발자 · 운동 초보</span></figcaption>
+          <span class="mark" aria-hidden="true">“</span></figure>
+          <figure class="quote"><div class="stars" role="img" aria-label="별점 5점">★★★★★</div>
+          <blockquote>출근 전에 듣기에 45분이 딱이에요. 땀은 확실히 나는데 끝나고 오히려 오전 내내 머리가 맑아요.</blockquote>
+          <figcaption><b>박OO</b><span>41세 · 팀장 · 6개월차</span></figcaption>
+          <span class="mark" aria-hidden="true">“</span></figure>
+          <figure class="quote"><div class="stars" role="img" aria-label="별점 5점">★★★★★</div><blockquote>혼자 하면 세 번째 라운드에서 포기했는데, 옆 사람이 같이 뛰니까 끝까지 가게 되더라고요.</blockquote><figcaption><b>최OO</b><span>29세 · 디자이너 · 2개월차</span></figcaption>
+          <span class="mark" aria-hidden="true">“</span></figure>
+          <figure class="quote"><div class="stars" role="img" aria-label="별점 5점">★★★★★</div><blockquote>매일 다른 구성이라 지루할 틈이 없어요. 오늘은 또 뭐가 나올지 기대하면서 퇴근합니다.</blockquote><figcaption><b>정OO</b><span>35세 · 회계사 · 5개월차</span></figcaption>
+          <span class="mark" aria-hidden="true">“</span></figure>
+          <figure class="quote"><div class="stars" role="img" aria-label="별점 5점">★★★★★</div><blockquote>주말 아침 클래스 덕분에 주말이 길어졌어요. 운동 끝나고 먹는 브런치가 제일 맛있습니다.</blockquote><figcaption><b>강OO</b><span>34세 · 기획자 · 4개월차</span></figcaption>
+          <span class="mark" aria-hidden="true">“</span></figure>
+        </div>
+        <button class="slider__arrow slider__arrow--next" type="button" aria-label="다음 후기">›</button>
+      </div>
+
+      <div class="faq faq--wide reveal" style="margin-top:160px"><h3 class="faq__title">자주 묻는 질문</h3><div>
+        <div class="faq__list">
+          <div class="qa"><button class="qa__q" aria-expanded="false" aria-controls="a1" id="q1">체력이 약한데 따라갈 수 있을까요?<i aria-hidden="true"></i></button><div class="qa__a" id="a1" role="region" aria-labelledby="q1"><div><p>모든 동작에 쉬운 버전이 있고, 코치가 체력에 맞게 강도를 조절해 드립니다. 첫 방문이라고 말씀만 해 주세요. 전체 인원의 상당수가 운동 초보로 시작했습니다.</p></div></div></div>
+          <div class="qa"><button class="qa__q" aria-expanded="false" aria-controls="a2" id="q2">준비물은 무엇인가요?<i aria-hidden="true"></i></button><div class="qa__a" id="a2" role="region" aria-labelledby="q2"><div><p>운동화, 편한 운동복, 물이면 충분합니다. 수건과 기본 어메니티 제공 여부는 지점에 따라 다르니 신청 후 안내 연락에서 확인해 드립니다.</p></div></div></div>
+          <div class="qa"><button class="qa__q" aria-expanded="false" aria-controls="a3" id="q3">체험 후에 억지로 가입을 권유하나요?<i aria-hidden="true"></i></button><div class="qa__a" id="a3" role="region" aria-labelledby="q3"><div><p>아니요. 체험이 끝나면 어땠는지 가볍게 여쭤보고, 등록 여부는 전적으로 본인이 결정합니다. 체험 패스는 그 자체로 완결된 상품입니다.</p></div></div></div>
+          <div class="qa"><button class="qa__q" aria-expanded="false" aria-controls="a4" id="q4">클래스 예약은 어떻게 하나요?<i aria-hidden="true"></i></button><div class="qa__a" id="a4" role="region" aria-labelledby="q4"><div><p>아래 신청서를 남겨 주시면 매니저가 연락드려 희망 시간대에 맞춰 첫 클래스를 잡아드립니다. 이후 클래스는 앱에서 직접 예약합니다.</p></div></div></div>
+          <div class="qa"><button class="qa__q" aria-expanded="false" aria-controls="a5" id="q5">일정이 바뀌면 변경할 수 있나요?<i aria-hidden="true"></i></button><div class="qa__a" id="a5" role="region" aria-labelledby="q5"><div><p>클래스 시작 전까지 앱에서 예약을 변경하거나 취소할 수 있습니다. 세부 기준은 지점 안내를 따릅니다.</p></div></div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 6. 체험 패스 + 신청 폼 -->
+  <section class="sec sec--navy" id="pass">
+    <div class="container">
+      <div class="pass">
+        <div class="pass__info reveal">
+          <div class="pass__head"><p class="pass__lead">첫 방문 한정. 일주일 동안 원하는 클래스에 자유롭게 참여해 보고 결정하세요.</p>
+          <h2>7일 체험 패스</h2></div>
+          <div class="pass__price"><b>30,000</b><span>원</span></div>
+          <ul class="pass__list">
+            <li>7일간 모든 클래스 자유 참여</li>
+            <li>한 클래스에 코치 두 명이 자세 케어</li>
+            <li>첫 방문 오리엔테이션 포함</li>
+            <li>체험 후 가입 권유 없음</li>
+          </ul>
+          <p class="pass__fine">* 한 번만 먼저 해 보고 싶다면 신청폼에서 <b>무료 1회</b>를 고르세요.</p>
+        </div>
+
+        <div class="apply reveal" id="apply" style="--d:120ms">
+          <form id="form" novalidate>
+            <h3 id="apply-title">체험 신청</h3>
+            <div class="field">
+              <label for="f-name">이름</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
+              <p class="field__err" data-for="f-name">이름을 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="f-tel">연락처</label>
+              <input id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+              <p class="field__err" data-for="f-tel">올바른 휴대폰 번호를 입력해 주세요.</p>
+            </div>
+            <fieldset class="field">
+              <legend>체험 종류</legend>
+              <div class="chips chips--plan">
+                <label><input type="radio" name="plan" value="무료 1회"><span>무료 1회<small>0원</small></span></label>
+                <label><input type="radio" name="plan" value="7일 체험" checked><span>7일 체험<small>30,000원</small></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>희망 시간대</legend>
+              <div class="chips">
+                <label><input type="radio" name="slot" value="아침 (7시·8시)"><span>아침<small>7시·8시</small></span></label>
+                <label><input type="radio" name="slot" value="저녁 (18시30분·19시30분·20시30분)"><span>저녁<small>18:30–20:30</small></span></label>
+                <label><input type="radio" name="slot" value="주말"><span>주말<small>토·일</small></span></label>
+              </div>
+              <p class="field__err" data-for="slot">시간대를 하나 선택해 주세요.</p>
+            </fieldset>
+            <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <button class="btn btn--red btn--block" type="submit" id="submit">7일 체험 패스 신청하기</button>
+          </form>
+          <div class="done" id="done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5"/><path d="M14 25l7 7 13-15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>신청이 접수됐어요.</h3>
+            <p id="done-msg"></p>
+            <p class="apply__note">운동화와 물만 챙겨 오시면 됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <div class="foot__top"><svg class="foot__logo" aria-label="F45"><use href="#f45"/></svg></div>
+    <address class="foot__info">
+      <span>경기도 성남시 분당구 정자일로 000, 2층</span>
+      <span>대표 홍길동</span>
+      <span>사업자등록번호 000-00-00000</span>
+      <span>전화 031-000-0000</span>
+      <span>이메일 jeongja@example.com</span>
+      <span>운영시간 평일 06:00–22:00 · 주말 08:00–14:00</span>
+    </address>
+    <div class="foot__links"><span>이용약관</span><span>개인정보처리방침</span></div>
+    <small>학습용 포트폴리오 목업이며 F45 Training과 관련이 없습니다. 가격·시간표·코치·후기는 모두 가상의 예시이고, 신청 폼은 어디에도 전송되지 않습니다. F45 Training은 해당 브랜드의 상표입니다.</small>
+  </div>
+</footer>
+
+
+<script>
+// 스크롤 진입 시 한 번만 등장
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// 네비 하단 구분선은 스크롤 후에만
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// ---- 요일 선택
+(() => {
+  const days = [...document.querySelectorAll('.day')];
+  const select = (day, focus) => {
+    days.forEach(d => {
+      d.setAttribute('aria-selected', d === day);
+      d.tabIndex = d === day ? 0 : -1;
+      d.classList.toggle('same', d.dataset.d === day.dataset.d);
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.hidden = p.id !== day.getAttribute('aria-controls');
+      if (!p.hidden) p.setAttribute('aria-labelledby', day.id);
+    });
+    if (focus) day.focus();
+  };
+  days.forEach((d, i) => {
+    d.addEventListener('click', () => select(d));
+    d.addEventListener('keydown', e => {
+      const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (n) { e.preventDefault(); select(days[(i + n + days.length) % days.length], true); }
+    });
+  });
+  select(days[0]);
+})();
+
+// ---- 히어로 영상
+(() => {
+  const v = document.querySelector('.hero__video'), t = document.querySelector('.hero__toggle');
+  const label = () => { t.classList.toggle('is-paused', v.paused); t.setAttribute('aria-label', v.paused ? '영상 재생' : '영상 일시정지'); };
+  v.addEventListener('play', label); v.addEventListener('pause', label);
+  t.addEventListener('click', () => v.paused ? v.play() : v.pause());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  label();
+})();
+
+// ---- 후기 슬라이더
+(() => {
+  const box = document.querySelector('.slider'), track = box.querySelector('.slider__track');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false, way = 1;
+  let raf, goal;
+  const glide = to => {
+    cancelAnimationFrame(raf);
+    goal = to;
+    if (still) { track.scrollLeft = to; return; }
+    const from = track.scrollLeft, t0 = performance.now();
+    track.style.scrollSnapType = 'none';
+    const tick = now => {
+      const p = Math.max(0, Math.min((now - t0) / 600, 1)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      track.scrollLeft = from + (to - from) * e;
+      if (p < 1) raf = requestAnimationFrame(tick); else { track.style.scrollSnapType = ''; goal = undefined; }
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  ['pointerdown', 'wheel'].forEach(ev => track.addEventListener(ev, () => { cancelAnimationFrame(raf); goal = undefined; track.style.scrollSnapType = ''; }, { passive: true }));
+  const move = dir => {
+    const step = track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    const max = track.scrollWidth - track.clientWidth;
+    const now = goal ?? track.scrollLeft;
+    let x = Math.max(0, Math.min(now + dir * step, max));
+    if (dir > 0 && now >= max - 4) x = 0;
+    if (dir < 0 && now <= 4) x = max;
+    glide(x);
+  };
+  box.querySelector('.slider__arrow--prev').addEventListener('click', () => move(-1));
+  box.querySelector('.slider__arrow--next').addEventListener('click', () => move(1));
+  new IntersectionObserver(([e]) => seen = e.isIntersecting, { threshold: .4 }).observe(box);
+  setInterval(() => { if (seen && !still && !document.hidden && !box.matches(':focus-within:has(:focus-visible)')) {
+    const now = goal ?? track.scrollLeft;
+    if (now >= track.scrollWidth - track.clientWidth - 4) way = -1; else if (now <= 4) way = 1;
+    move(way);
+  } }, 1600);
+})();
+
+// ---- 히어로 숫자: 스크롤이 그 자리에 멈추면 빠르게 올라가다 천천히 멈춤
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.querySelector('.stats'), nums = [...box.querySelectorAll('[data-count]')];
+  const show = (el, v) => el.textContent = v.toLocaleString('en-US');
+  let done = false, timer, raf;
+  let armed = true;
+  const reset = () => { cancelAnimationFrame(raf); done = false; armed = true; nums.forEach(el => show(el, +el.dataset.count)); };
+  const run = () => {
+    done = true;
+    const t0 = performance.now();
+    const tick = now => {
+      const p = Math.max(0, Math.min((now - t0) / 3200, 1)), ease = 1 - Math.pow(1 - p, 2.2);
+      const q = Math.round(45 * ease) / 45; // 45칸을 함께 올려 세 숫자가 같은 순간에 멈춘다
+      nums.forEach(el => show(el, Math.round(el.dataset.count * q)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  const check = () => {
+    const r = box.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) { if (!armed) reset(); }
+    else if (!done) run();
+  };
+  const settle = () => {
+    const r = box.getBoundingClientRect();
+    if (armed && r.top < innerHeight && r.bottom > 0) { armed = false; nums.forEach(el => show(el, 0)); }
+    clearTimeout(timer); timer = setTimeout(check, 250);
+  };
+  addEventListener('scroll', settle, { passive: true });
+  addEventListener('resize', settle);
+  settle();
+})();
+
+// ---- 모바일 메뉴
+(() => {
+  const nav = document.getElementById('nav'), b = nav.querySelector('.nav__burger');
+  const set = open => { nav.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
+  b.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); b.focus(); } });
+  matchMedia('(min-width: 860px)').addEventListener('change', () => set(false));
+})();
+
+// ---- FAQ 아코디언
+document.querySelectorAll('.qa__q').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+}));
+
+// ---- 신청 폼
+// Google Apps Script 웹앱 URL(/exec)을 넣으면 시트에 쌓입니다. 비어 있으면 전송 없이 화면 동작만 시연합니다.
+const FORM_ENDPOINT = '';
+const send = body => {
+  if (!FORM_ENDPOINT) { console.warn('FORM_ENDPOINT가 비어 있어 전송하지 않았습니다.', body); return new Promise(r => setTimeout(r, 700)); }
+  // text/plain 은 CORS preflight 를 피하기 위한 것(Apps Script 요구사항)
+  return fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { if (!j.ok) throw new Error('server'); });
+};
+(() => {
+  const form = document.getElementById('form'), done = document.getElementById('done');
+  const name = form.name, tel = form.tel;
+  tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g, '').slice(0, 11);
+    tel.value = d.length > 7 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}` : d.length > 3 ? `${d.slice(0,3)}-${d.slice(3)}` : d;
+  });
+  const flag = (el, bad) => el.closest('.field').classList.toggle('is-bad', bad);
+  [name, tel].forEach(el => el.addEventListener('input', () => flag(el, false)));
+  form.querySelectorAll('[name=slot]').forEach(r => r.addEventListener('change', () => flag(r, false)));
+  const btn = document.getElementById('submit');
+  const trial = { '무료 1회': ['무료 체험 예약', '무료 1회 체험 예약하기'], '7일 체험': ['체험 신청', '7일 체험 패스 신청하기'] };
+  const copy = () => trial[form.plan.value] || ['멤버십 상담 신청', `${form.plan.value} 상담 신청하기`];
+  const label = () => copy()[1];
+  const sync = () => { btn.textContent = label(); document.getElementById('apply-title').textContent = copy()[0]; };
+  form.querySelectorAll('[name=plan]').forEach(r => r.addEventListener('change', sync));
+  document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => {
+    form.plan.value = a.dataset.plan;
+    // 이미 접수한 뒤 다른 멤버십을 고르면 폼을 다시 연다
+    if (!done.hidden) { done.hidden = true; form.hidden = false; btn.disabled = false; }
+    sync();
+  }));
+  sync(); // 새로고침 후 브라우저가 복원한 선택값 반영
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (form.company.value) return; // 봇 차단용 숨김 필드
+    const slot = form.querySelector('[name=slot]:checked');
+    const bad = [
+      [name, name.value.trim().length < 2],
+      [tel, !/^01\d-\d{3,4}-\d{4}$/.test(tel.value)],
+      [form.querySelector('[name=slot]'), !slot]
+    ];
+    bad.forEach(([el, b]) => flag(el, b));
+    const first = bad.find(x => x[1]);
+    if (first) { first[0].focus(); return; }
+    btn.disabled = true; btn.textContent = '접수 중…';
+    const payload = { name: name.value.trim(), tel: tel.value, slot: slot.value, plan: form.plan.value, page: location.href, at: new Date().toISOString() };
+    send(payload).then(() => {
+      document.getElementById('done-msg').textContent = `${payload.name}님, ${payload.plan} 건으로 매니저가 ${payload.slot} 기준에 맞춰 곧 연락드릴게요.`;
+      form.hidden = true; done.hidden = false; done.focus();
+    }).catch(() => {
+      btn.disabled = false; btn.textContent = label();
+      let err = form.querySelector('.form-err');
+      if (!err) { err = document.createElement('p'); err.className = 'field__err form-err'; err.style.display = 'block'; err.setAttribute('role', 'alert'); btn.before(err); }
+      err.textContent = '접수에 실패했어요. 잠시 후 다시 시도하거나 전화로 문의해 주세요.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
