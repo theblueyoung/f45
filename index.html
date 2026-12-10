@@ -465,6 +465,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 959px) { .pass__info h2 { margin-top: var(--s-3); } .pass__info .pass__price { margin: var(--s-6) 0 var(--s-5); } }
 .chips:has(input[name="slot"]) { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 399px) { .chips:has(input[name="slot"]) { grid-template-columns: 1fr; } }
+/* 체험 패스 왼쪽: 카드 높이에 늘려 벌리지 않고 한 묶음으로 가운데 정렬 */
+.pass__info { justify-content: center; }
+.pass__info .pass__price { margin: 32px 0; }
+.pass__info .pass__list { margin: 0 0 32px; gap: 14px; }
+.pass__info .pass__fine { margin: 0; }
 </style>
 </head>
 <body>
