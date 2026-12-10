@@ -464,6 +464,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 모바일: 체험 패스 간격, 시간대 3칸 */
 @media (max-width: 959px) { .pass__info h2 { margin-top: var(--s-3); } .pass__info .pass__price { margin: var(--s-6) 0 var(--s-5); } }
 .chips:has(input[name="slot"]) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 399px) { .chips:has(input[name="slot"]) { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
