@@ -407,7 +407,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .sched .row > span:nth-child(5)::before { content: "일"; }
 }
 /* 상단바 지점명 */
-.logo__branch { font-size: 16px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.nav__branch { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; min-height: 44px; line-height: 1.35; color: var(--navy); white-space: nowrap; }
+.nav__branch b { font-size: 15px; font-weight: 800; }
+.nav__branch span { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 1100px) { .nav__branch { flex-direction: row; align-items: center; gap: 12px; } .nav__branch b, .nav__branch span { font-size: 17px; } }
 /* 상단 숫자: 가운데 정렬, 위아래 같은 여백, 위아래 라인 */
 .stats { text-align: center; border-bottom: 1px solid var(--navy-12); }
 .stats li, .stats li + li { padding: var(--s-6) var(--s-3); }
@@ -481,8 +484,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <div class="container nav__inner">
     <a href="#top" class="logo" aria-label="F45 Training 정자점 홈">
       <svg class="logo__mark" aria-hidden="true"><use href="#f45"/></svg>
-      <span class="logo__branch">정자점</span>
     </a>
+    <a class="nav__branch" href="tel:031-000-0000"><b>정자점</b><span>031-000-0000</span></a>
     <button class="nav__burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="nav__links" id="menu">
       <li><a href="#how">Why F45</a></li>
